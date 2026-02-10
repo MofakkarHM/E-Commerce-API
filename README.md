@@ -4,11 +4,25 @@ A robust, scalable backend API for a mini e-commerce platform built with **NestJ
 
 ## 🌟 Key Features
 
+### Core Functionality
+
 - **Role-Based Access Control (RBAC):** Secure Admin and Customer roles using JWT and Custom Guards.
 - **Transactional Orders:** Uses ACID transactions to ensure stock is only deducted if the order is successful.
 - **Fraud Prevention:** Automatically flags accounts that repeatedly cancel orders to prevent stock manipulation.
 - **Data Consistency:** Implements "Snapshot Pricing" (saving the price at purchase time) to preserve order history integrity.
 - **Cart Management:** Full logic for adding items, updating quantities, and stock validation.
+
+### Bonus Features (Implemented) 🏆
+
+- **Payment Simulation:** Integrated a mock payment gateway that generates transaction records and prevents duplicate payments.
+- **Order Lifecycle Management:** Admins can transition orders through `PENDING` -> `SHIPPED` -> `DELIVERED` states with validation logic.
+- **Swagger Documentation:** Auto-generated, interactive API documentation.
+
+## 🚀 Live Demo & Documentation
+
+- **Live API Base URL:** [https://mini-ecommerce.onrender.com](https://mini-ecommerce.onrender.com)
+- **Swagger Documentation:** [https://mini-ecommerce.onrender.com/api](https://mini-ecommerce.onrender.com/api)
+  _(Note: The API is hosted on a free instance and may take 30s to wake up)_
 
 ## 🛠 Tech Stack
 
@@ -17,14 +31,15 @@ A robust, scalable backend API for a mini e-commerce platform built with **NestJ
 - **ORM:** Prisma
 - **Validation:** Zod (via `nestjs-zod`)
 - **Authentication:** Passport-JWT & Bcrypt
+- **Documentation:** Swagger (OpenAPI)
 
 ## ⚙️ Setup Instructions
 
 1.  **Clone the repository**
 
     ```bash
-    git clone <YOUR_REPO_URL_HERE>
-    cd mini-ecommerce
+    git clone [https://github.com/YOUR_USERNAME/mini-ecommerce-api.git](https://github.com/YOUR_USERNAME/mini-ecommerce-api.git)
+    cd mini-ecommerce-api
     ```
 
 2.  **Install dependencies**
@@ -34,11 +49,11 @@ A robust, scalable backend API for a mini e-commerce platform built with **NestJ
     ```
 
 3.  **Configure Environment**
-    Create a `.env` file in the root directory:
+    - Rename the `.env.example` file to `.env`.
+    - Update the variables with your own credentials (database URL, JWT secret).
 
-    ```env
-    DATABASE_URL="postgresql://user:password@host:port/db?schema=public"
-    JWT_SECRET="MySuperSecureSecretKey2026"
+    ```bash
+    cp .env.example .env
     ```
 
 4.  **Run Migrations**
@@ -48,17 +63,23 @@ A robust, scalable backend API for a mini e-commerce platform built with **NestJ
     ```
 
 5.  **Start the Server**
+
     ```bash
     npm run start:dev
     ```
+
+6.  **Access Documentation**
+    Open your browser and navigate to:
+    `http://localhost:3000/api`
 
 ## 🏗 Database Schema (ER Diagram)
 
 - **User:** Stores auth info, roles (`ADMIN`/`CUSTOMER`), and fraud stats (`cancellationCount`).
 - **Product:** Stores inventory (`stock`), `price` (Decimal), and concurrency versioning.
-- **Cart:** One-to-one relation with User.
+- **Cart:** One-to-one relation with User; persistent across devices.
 - **Order:** Transactional record linking User and Products.
 - **OrderItem:** Stores snapshot of `priceAtPurchase` for historical accuracy.
+- **Payment:** One-to-one relation with Order; stores transaction status and currency.
 
 ## 🧠 Architectural Decisions
 
@@ -66,7 +87,7 @@ A robust, scalable backend API for a mini e-commerce platform built with **NestJ
     Chosen for its modular architecture and Dependency Injection, which ensures the codebase remains maintainable and testable as it scales.
 
 2.  **Transactions for Orders:**
-    Instead of simple updates, I used `prisma.$transaction`. This ensures that creating an order, creating order items, and updating product stock happen atomically. If one fails, they all fail, preventing data corruption.
+    Instead of simple updates, I used `prisma.$transaction`. This ensures that creating an order, creating order items, deducting stock, and clearing the cart happen atomically. If one fails, they all fail, preventing data corruption.
 
 3.  **Optimistic Concurrency (Fraud Prevention):**
     The system tracks user behavior (`cancellationCount`). If a user cancels more than 3 orders, they are automatically flagged (`isFlagged: true`) and blocked from future purchases.
