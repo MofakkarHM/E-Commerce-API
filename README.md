@@ -68,12 +68,16 @@ A robust, scalable backend API for a mini e-commerce platform built with **NestJ
 
 ## 🏗 Database Schema (ER Diagram)
 
-- **User:** Stores auth info, roles (`ADMIN`/`CUSTOMER`), and fraud stats (`cancellationCount`).
-- **Product:** Stores inventory (`stock`), `price` (Decimal), and concurrency versioning.
-- **Cart:** One-to-one relation with User; persistent across devices.
-- **Order:** Transactional record linking User and Products.
-- **OrderItem:** Stores snapshot of `priceAtPurchase` for historical accuracy.
-- **Payment:** One-to-one relation with Order; stores transaction status and currency.
+Below is the Entity Relationship Diagram (ERD), illustrating the relationships between Users, Products, Carts, and Orders.
+
+![Database ERD](./prisma/ERD.svg)
+
+### Core Entities & Relationships:
+- **User:** Primary identity for both `ADMIN` and `CUSTOMER`.
+- **Product:** Central inventory unit with `Decimal` pricing and stock tracking.
+- **Cart & CartItem:** Persistent shopping session with a 1:1 relationship to the User.
+- **Order & OrderItem:** Transactional records. **OrderItem** captures a `priceAtPurchase` snapshot to ensure historical data integrity even if product prices change later.
+- **Payment:** Records payment status and transaction IDs linked 1:1 with an Order.
 
 ## 🧠 Architectural Decisions
 
