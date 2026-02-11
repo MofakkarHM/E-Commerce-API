@@ -5,7 +5,6 @@ A robust, scalable backend API for a mini e-commerce platform built with **NestJ
 ## 🌟 Key Features
 
 ### Core Functionality
-
 - **Role-Based Access Control (RBAC):** Secure Admin and Customer roles using JWT and Custom Guards.
 - **Transactional Orders:** Uses ACID transactions to ensure stock is only deducted if the order is successful.
 - **Fraud Prevention:** Automatically flags accounts that repeatedly cancel orders to prevent stock manipulation.
@@ -13,16 +12,15 @@ A robust, scalable backend API for a mini e-commerce platform built with **NestJ
 - **Cart Management:** Full logic for adding items, updating quantities, and stock validation.
 
 ### Bonus Features (Implemented) 🏆
-
 - **Payment Simulation:** Integrated a mock payment gateway that generates transaction records and prevents duplicate payments.
 - **Order Lifecycle Management:** Admins can transition orders through `PENDING` -> `SHIPPED` -> `DELIVERED` states with validation logic.
 - **Swagger Documentation:** Auto-generated, interactive API documentation.
 
 ## 🚀 Live Demo & Documentation
 
-- **Live API Base URL:** [https://mini-ecommerce.onrender.com](https://mini-ecommerce.onrender.com)
-- **Swagger Documentation:** [https://mini-ecommerce.onrender.com/api](https://mini-ecommerce.onrender.com/api)
-  _(Note: The API is hosted on a free instance and may take 30s to wake up)_
+* **Live API Base URL:** [https://e-commerce-api-41va.onrender.com/](https://e-commerce-api-41va.onrender.com/)
+* **Swagger Documentation:** [http://localhost:3000/api](http://localhost:3000/api) 
+    *(Note: For the deployed version, Swagger is available at [https://e-commerce-api-41va.onrender.com/api](https://e-commerce-api-41va.onrender.com/api))*
 
 ## 🛠 Tech Stack
 
@@ -36,14 +34,12 @@ A robust, scalable backend API for a mini e-commerce platform built with **NestJ
 ## ⚙️ Setup Instructions
 
 1.  **Clone the repository**
-
     ```bash
-    git clone [https://github.com/YOUR_USERNAME/mini-ecommerce-api.git](https://github.com/YOUR_USERNAME/mini-ecommerce-api.git)
-    cd mini-ecommerce-api
+    git clone [https://github.com/MofakkarHM/E-Commerce-API.git](https://github.com/MofakkarHM/E-Commerce-API.git)
+    cd E-Commerce-API
     ```
 
 2.  **Install dependencies**
-
     ```bash
     npm install
     ```
@@ -51,19 +47,17 @@ A robust, scalable backend API for a mini e-commerce platform built with **NestJ
 3.  **Configure Environment**
     - Rename the `.env.example` file to `.env`.
     - Update the variables with your own credentials (database URL, JWT secret).
-
+    
     ```bash
     cp .env.example .env
     ```
 
 4.  **Run Migrations**
-
     ```bash
     npx prisma migrate dev --name init
     ```
 
 5.  **Start the Server**
-
     ```bash
     npm run start:dev
     ```
